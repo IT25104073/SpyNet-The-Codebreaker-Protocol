@@ -17,5 +17,28 @@ int main(){
 
     }
 
+    //loop for rows
+    for(int i=0; i<gridSize; i++){
+
+        //printing top border of row
+        for(int j=0; j<gridSize; j++){
+            printf("+---");
+        }
+        printf("+\n");
+
+        //printing columns
+        for(int k=0; k<gridSize; k++){
+            printf("|   ");
+        }
+        printf("|\n");
+
+    }
+
+    //printing bottom border
+    for(int m=0; m<gridSize; m++){
+        printf("+---");
+    }
+    printf("+\n");
+
     return 0;
 }
