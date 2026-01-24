@@ -20,6 +20,8 @@ typedef struct {
 
 void initializeGame(Game* game, int size);
 void displayGame(Game* game);
+void randomPlacing(Game* game);
+char acceptInput();
 
 int main(){
 
@@ -41,6 +43,7 @@ int main(){
 
     initializeGame(&game, gridSize);
     displayGame(&game);
+    acceptInput();
 
     return 0;
 }
@@ -75,6 +78,9 @@ void initializeGame(Game* game, int size) {
     game->player.active = 1;
     game->player.symbol = '@';
 
+    // Placing game components randomly on the grid
+    randomPlacing(game);
+
 }
 
 void displayGame(Game* game){
@@ -105,5 +111,74 @@ void displayGame(Game* game){
         printf("+---");
     }
     printf("+\n");
+}
+
+void randomPlacing(Game* game){
+    int x, y, placed;
+    int size = game->size;
+
+    // Placing player at random position
+    game->player.x = rand() % size;
+    game->player.y = rand() % size;
+    game->grid[game->player.x][game->player.y] = game->player.symbol;
+
+    // Placing 3 Intels (I)
+    for(int i=0; i<3; i++){
+        placed = 0;
+        while(placed == 0){
+            x = rand() % size;
+            y = rand() % size;
+            if(game->grid[y][x] == '.'){
+                game->grid[y][x] = 'I';
+                placed = 1;
+            }
+        }
+    }
+
+    // Placing 2 Lives (L)
+    for(int i=0; i<2; i++){
+        placed = 0;
+        while(placed == 0){
+            x = rand() % size;
+            y = rand() % size;
+            if(game->grid[y][x] == '.'){
+                game->grid[y][x] = 'L';
+                placed = 1;
+            }
+        }
+    }
+
+    // Placing 1 Extraction point (X)
+    placed = 0;
+    while(placed == 0){
+        x = rand() % size;
+        y = rand() % size;
+        if(game->grid[y][x] == '.'){
+            game->grid[y][x] = 'X';
+            placed = 1;
+        }
+    }
+
+    // Placing walls (#) - about 1/5 of the grid size
+    int wallNumber = (size*size) / 5;
+    for(int i=0; i<wallNumber; i++){
+        placed = 0;
+        while(placed == 0){
+            x = rand() % size;
+            y = rand() % size;
+            if(game->grid[y][x] == '.'){
+                game->grid[y][x] = '#';
+                placed = 1;
+            }
+        }
+    }
+
+}
+
+char acceptInput(){
+    char input;
+    printf("\nEnter your move (W = Up, A = Left, S = Down, D = Right, Q = Quit): ");
+    scanf(" %c", &input);
+    return input;
 }
 
