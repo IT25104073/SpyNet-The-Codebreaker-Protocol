@@ -19,6 +19,7 @@ typedef struct {
     } Game;
 
 void initializeGame(Game* game, int size);
+void displayGame(Game* game);
 
 int main(){
 
@@ -39,29 +40,7 @@ int main(){
     }
 
     initializeGame(&game, gridSize);
-
-    //loop for rows
-    for(int i=0; i<gridSize; i++){
-
-        //printing top border of row
-        for(int j=0; j<gridSize; j++){
-            printf("+---");
-        }
-        printf("+\n");
-
-        //printing columns
-        for(int k=0; k<gridSize; k++){
-            printf("|   ");
-        }
-        printf("|\n");
-
-    }
-
-    //printing bottom border
-    for(int m=0; m<gridSize; m++){
-        printf("+---");
-    }
-    printf("+\n");
+    displayGame(&game);
 
     return 0;
 }
@@ -96,5 +75,35 @@ void initializeGame(Game* game, int size) {
     game->player.active = 1;
     game->player.symbol = '@';
 
+}
+
+void displayGame(Game* game){
+    int i, j; //i-rows, j-columns
+    int size = game->size;
+
+    printf("\n");
+    printf("==== Player Information ====\n");
+    printf("Symbol: %c | Lives: %d | Intel: %d/3\n\n", game->player.symbol, game->player.lives, game->player.intel);
+
+    //loop for rows
+    for (i = 0; i < size; i++) {
+        //printing top border of row
+        for (j = 0; j < size; j++) {
+            printf("+---");
+        }
+        printf("+\n");
+
+        //printing columns
+        for (j = 0; j < size; j++) {
+            printf("| %c ", game->grid[i][j]);
+        }
+        printf("|\n");
+    }
+
+    //printing bottom border
+    for (j = 0; j < size; j++) {
+        printf("+---");
+    }
+    printf("+\n");
 }
 
