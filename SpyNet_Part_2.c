@@ -98,7 +98,7 @@ int main(){
             continue;
         }
 
-        printf("\n========== Turn %d: Player %d (%c) ==========\n", turns, currentPlayer + 1, game.players[currentPlayer].symbol);
+        printf("\nTurn %d: Player %d (%c) \n", turns, currentPlayer + 1, game.players[currentPlayer].symbol);
         
         char input;
         int newX = game.players[currentPlayer].x;
@@ -190,11 +190,9 @@ int main(){
             // Check win/loss conditions
             int winStatus = checkWinCondition(&game, currentPlayer);
             if (winStatus == 1) {
-                printf("\n************ Player %d (%c) WINS! ************\n", 
-                       currentPlayer + 1, game.players[currentPlayer].symbol);
+                printf("\n************ Player %d (%c) WINS! ************\n", currentPlayer + 1, game.players[currentPlayer].symbol);
                 printf("Collected all Intel and reached extraction!\n");
-                printf("Final Details: Turns: %d | Lives Remaining: %d\n", 
-                       turns, game.players[currentPlayer].lives);
+                printf("Final Details: Turns: %d | Lives Remaining: %d\n", turns, game.players[currentPlayer].lives);
                 gameOver = 1;
             } else if (winStatus == -1) {
                 printf("\n>>> Player %d reached extraction without all Intel! <<<\n", 
@@ -276,6 +274,7 @@ void displayGame(Game* game){
     int size = game->size;
 
     printf("\n");
+    printf("=============================================================================================\n");
     printf("**** Player Information ****\n");
     printf("Player 1(%c):| Lives: %d | Intel: %d/3 | Status: %s \n\n", game->players[0].symbol, game->players[0].lives, game->players[0].intel, game->players[0].active? "Active" : "Inactive");
 
@@ -536,12 +535,6 @@ int checkGameOver(Game* game){
 void computerMove(Game* game, int playerIndex){
     int newX = game->players[playerIndex].x;
     int newY = game->players[playerIndex].y;
-    int validMove = 0;
-    int attempts = 0;
-    
-    while(!validMove && attempts < 10){
-        newX = game->players[playerIndex].x;
-        newY = game->players[playerIndex].y;
         
         // pick random direction
         int direction = rand() % 4;
@@ -574,17 +567,16 @@ void computerMove(Game* game, int playerIndex){
                 break;
                 case 3:
                 printf("Computer moved right");
-                break;
-            }
-            validMove = 1;
-        }else{
-            attempts++;
+                break;}
+            }else if(movement == 1){
+            // Hit a boundary - reduce lives
+                game->players[playerIndex].lives--;
+                printf("\n>>> Invalid move! Computer hit a boundary. (-1 Life) <<<\n");
+                printf(">>> Lives remaining: %d <<<\n", game->players[playerIndex].lives);
+        }else if(movement == 2){
+            // Hit a wall - reduce lives
+                game->players[playerIndex].lives--;
+                printf("\n>>> Invalid move! Computer hit a wall. (-1 Life) <<<\n");
+                printf(">>> Lives remaining: %d <<<\n", game->players[playerIndex].lives);
         }
-    }    
-    
-    // If not a valid move, lose a life
-    if(!validMove){
-        game->players[playerIndex].lives--;
-        printf("Computer couldn't find a valid move! (-1 Life)\n");
-    }
 }
